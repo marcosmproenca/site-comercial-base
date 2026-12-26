@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oficina Norte — Modelo de site comercial</title>
+    <meta
+      name="description"
+      content="Modelo estático simples para pequenos negócios de serviço, configurável por arquivo único."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+    <header class="site-header" id="topo">
+      <div class="container header-inner">
+        <a class="brand" href="#topo" data-bind="businessName">Oficina Norte</a>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="#contato" class="nav-contact">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero">
+        <div class="container">
+          <p class="hero-location" data-bind="city">Porto Alegre, RS</p>
+          <h1 data-bind="tagline">Manutenção elétrica e pequenos reparos prediais.</h1>
+          <p class="hero-description" data-bind="description">
+            Atendimento técnico para residências, lojas e pequenos escritórios.
+            Orçamento direto pelo formulário ou pelo WhatsApp.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contato">Solicitar orçamento</a>
+            <a
+              class="btn btn-secondary"
+              id="hero-whatsapp"
+              href="#contato"
+              rel="noopener noreferrer"
+            >
+              WhatsApp direto
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="servicos" aria-labelledby="servicos-titulo">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="servicos-titulo">Serviços</h2>
+            <p>Principais atendimentos prestados no dia a dia.</p>
+          </div>
+          <div class="services-grid" id="services-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-subtle" id="sobre" aria-labelledby="sobre-titulo">
+        <div class="container about-grid">
+          <div>
+            <h2 id="sobre-titulo" data-bind="aboutTitle">Sobre o atendimento</h2>
+            <div class="about-text" id="about-paragraphs"></div>
+          </div>
+          <dl class="business-facts">
+            <div>
+              <dt>Região</dt>
+              <dd data-bind="serviceArea"></dd>
+            </div>
+            <div>
+              <dt>Horário</dt>
+              <dd data-bind="hours"></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd><a id="about-email" href="#"></a></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="duvidas" aria-labelledby="duvidas-titulo">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="duvidas-titulo">Dúvidas frequentes</h2>
+          </div>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </section>
+
+      <section class="section section-subtle" id="contato" aria-labelledby="contato-titulo">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <h2 id="contato-titulo">Contato</h2>
+            <p>
+              Envie uma mensagem com o tipo de serviço desejado e o bairro para
+              receber uma estimativa de prazo e valor.
+            </p>
+            <div class="contact-direct">
+              <a
+                class="btn btn-secondary"
+                id="contact-whatsapp"
+                href="#"
+                rel="noopener noreferrer"
+              >
+                Conversar no WhatsApp
+              </a>
+            </div>
+            <ul class="contact-details">
+              <li>
+                <span class="detail-label">Telefone / WhatsApp</span>
+                <span data-bind="whatsappDisplay"></span>
+              </li>
+              <li>
+                <span class="detail-label">E-mail</span>
+                <a id="contact-email" href="#"></a>
+              </li>
+              <li>
+                <span class="detail-label">Atendimento</span>
+                <span data-bind="hours"></span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="field-name">Nome</label>
+              <input
+                id="field-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Seu nome"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="field-contact">Telefone ou e-mail</label>
+              <input
+                id="field-contact"
+                name="contact"
+                type="text"
+                autocomplete="email"
+                placeholder="(51) 99999-9999 ou voce@exemplo.com"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="field-message">Mensagem</label>
+              <textarea
+                id="field-message"
+                name="message"
+                rows="4"
+                placeholder="Descreva brevemente o serviço e a região."
+                required
+              ></textarea>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="field-website">Não preencha este campo</label>
+              <input
+                id="field-website"
+                name="website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              >
+            </div>
+
+            <button class="btn btn-primary" type="submit" id="submit-button">
+              Enviar mensagem
+            </button>
+
+            <div
+              class="form-status"
+              id="form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <p class="form-note" id="form-note"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">
+            <span data-bind="businessName">Oficina Norte</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span data-bind="city">Porto Alegre, RS</span>
+          </p>
+          <p class="footer-note" id="footer-note"></p>
+        </div>
+        <div class="footer-meta">
+          <span id="footer-year"></span>
+          <a href="#topo">Voltar ao topo</a>
+        </div>
+      </div>
+    </footer>
+
+    <noscript>
+      <div class="noscript-banner">
+        Este site precisa de JavaScript habilitado para carregar os dados de
+        configuração e validar o formulário de contato.
+      </div>
+    </noscript>
+
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
