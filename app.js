@@ -60,17 +60,61 @@
     statusEl.hidden = false;
   }
 
+  var SERVICE_ICON_PATHS = [
+    ["M13.2 2.5L5.5 13h5.4l-1.1 8.5L18.5 11h-5.4l.1-8.5Z"],
+    [
+      "M9.2 18h5.6",
+      "M10 21h4",
+      "M12 3a6 6 0 0 0-3.8 10.7c.7.6 1.2 1.4 1.3 2.3h5c.1-.9.6-1.7 1.3-2.3A6 6 0 0 0 12 3Z"
+    ],
+    [
+      "M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.8 1.8 0 1 0 2.6 2.6l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.6-2.6 2.3-2.3Z"
+    ],
+    [
+      "M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z",
+      "M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2",
+      "m9 13.8 2 2 4-4.2"
+    ]
+  ];
+
+  function createServiceIcon(index) {
+    var svgNS = "http://www.w3.org/2000/svg";
+    var wrap = createEl("div", "service-icon");
+    wrap.setAttribute("aria-hidden", "true");
+
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("width", "22");
+    svg.setAttribute("height", "22");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+
+    var paths = SERVICE_ICON_PATHS[index % SERVICE_ICON_PATHS.length];
+    paths.forEach(function (d) {
+      var path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
+
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
   function renderServices(services) {
     var container = document.getElementById("services-grid");
     if (!container || !Array.isArray(services)) {
       return;
     }
     container.textContent = "";
-    services.forEach(function (item) {
+    services.forEach(function (item, index) {
       var card = createEl("article", "service-card");
       var body = createEl("div");
+      body.appendChild(createServiceIcon(index));
       body.appendChild(createEl("h3", "", item.title || ""));
-      body.appendChild(createEl("p", "", item.description || ""));
+      body.appendChild(createEl("p", "service-card-desc", item.description || ""));
       card.appendChild(body);
       if (item.meta) {
         card.appendChild(createEl("p", "service-meta", item.meta));
@@ -102,8 +146,12 @@
     container.textContent = "";
     items.forEach(function (item) {
       var details = createEl("details", "faq-item");
-      var summary = createEl("summary", "", item.question || "");
-      var answer = createEl("p", "", item.answer || "");
+      var summary = createEl("summary");
+      summary.appendChild(createEl("span", "faq-question", item.question || ""));
+      var icon = createEl("span", "faq-icon");
+      icon.setAttribute("aria-hidden", "true");
+      summary.appendChild(icon);
+      var answer = createEl("p", "faq-answer", item.answer || "");
       details.appendChild(summary);
       details.appendChild(answer);
       container.appendChild(details);
@@ -131,6 +179,7 @@
     bindText("whatsappDisplay", config.whatsappDisplay);
 
     var waUrl = buildWhatsAppUrl(config.whatsappNumber, config.whatsappMessage);
+    applyLink("header-whatsapp", waUrl);
     applyLink("hero-whatsapp", waUrl);
     applyLink("contact-whatsapp", waUrl);
 
