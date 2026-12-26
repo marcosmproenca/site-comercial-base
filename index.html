@@ -15,42 +15,161 @@
 
     <header class="site-header" id="topo">
       <div class="container header-inner">
-        <a class="brand" href="#topo" data-bind="businessName">Oficina Norte</a>
+        <a class="brand" href="#topo">
+          <span class="brand-mark-wrap" aria-hidden="true">
+            <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.2 6L7.9 13h4.1l-1 5 5.1-7H12l1.2-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span data-bind="businessName">Oficina Norte</span>
+        </a>
+
         <nav class="site-nav" aria-label="Navegação principal">
           <a href="#servicos">Serviços</a>
           <a href="#sobre">Sobre</a>
           <a href="#duvidas">Dúvidas</a>
           <a href="#contato" class="nav-contact">Contato</a>
         </nav>
+
+        <a
+          class="btn btn-header-wa"
+          id="header-whatsapp"
+          href="#contato"
+          rel="noopener noreferrer"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
       </div>
     </header>
 
     <main id="conteudo">
       <section class="hero">
-        <div class="container">
-          <p class="hero-location" data-bind="city">Porto Alegre, RS</p>
-          <h1 data-bind="tagline">Manutenção elétrica e pequenos reparos prediais.</h1>
-          <p class="hero-description" data-bind="description">
-            Atendimento técnico para residências, lojas e pequenos escritórios.
-            Orçamento direto pelo formulário ou pelo WhatsApp.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contato">Solicitar orçamento</a>
-            <a
-              class="btn btn-secondary"
-              id="hero-whatsapp"
-              href="#contato"
-              rel="noopener noreferrer"
-            >
-              WhatsApp direto
-            </a>
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-bind="city">Porto Alegre, RS</span>
+            </p>
+            <h1 data-bind="tagline">Manutenção elétrica e pequenos reparos prediais.</h1>
+            <p class="hero-description" data-bind="description">
+              Atendimento técnico para residências, lojas e pequenos escritórios.
+              Orçamento direto pelo formulário ou pelo WhatsApp.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contato">Solicitar orçamento</a>
+              <a
+                class="btn btn-outline-light"
+                id="hero-whatsapp"
+                href="#contato"
+                rel="noopener noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                </svg>
+                <span>WhatsApp direto</span>
+              </a>
+            </div>
+            <ul class="hero-trust" aria-label="Informações de atendimento">
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/>
+                  <circle cx="12" cy="11" r="2"/>
+                </svg>
+                <span data-bind="city">Porto Alegre, RS</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 1.8"/>
+                </svg>
+                <span data-bind="hours">Segunda a sexta, das 8h às 18h</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12.5 4.2 4.2L19 7"/>
+                </svg>
+                <span>Retorno no mesmo dia útil</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-media">
+            <figure class="hero-figure">
+              <img
+                src="hero-oficina.jpg"
+                alt="Bancada de madeira com ferramentas isoladas de eletricista, multímetro, disjuntores e rolos de fio de cobre."
+                width="1248"
+                height="832"
+              >
+            </figure>
           </div>
         </div>
       </section>
 
-      <section class="section" id="servicos" aria-labelledby="servicos-titulo">
+      <section class="trust-strip" aria-label="Diferenciais do atendimento">
+        <div class="container">
+          <ul class="trust-grid">
+            <li class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/>
+                  <circle cx="12" cy="11" r="2.2"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Atendimento local</strong>
+                <span>Porto Alegre e bairros próximos</span>
+              </div>
+            </li>
+            <li class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/>
+                  <path d="M14 3v5h5"/>
+                  <path d="m9.5 14.5 1.8 1.8 3.4-3.6"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Orçamento transparente</strong>
+                <span>Escopo e valor combinados antes</span>
+              </div>
+            </li>
+            <li class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3.2 1.8"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Horário comercial</strong>
+                <span>Agendamento por período</span>
+              </div>
+            </li>
+            <li class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/>
+                  <path d="m9.2 12.2 2 2 3.8-4"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Garantia do serviço</strong>
+                <span>Execução técnica organizada</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="servicos" aria-labelledby="servicos-titulo">
         <div class="container">
           <div class="section-head">
+            <p class="section-eyebrow">O que fazemos</p>
             <h2 id="servicos-titulo">Serviços</h2>
             <p>Principais atendimentos prestados no dia a dia.</p>
           </div>
@@ -58,133 +177,166 @@
         </div>
       </section>
 
-      <section class="section section-subtle" id="sobre" aria-labelledby="sobre-titulo">
+      <section class="section section-white" id="sobre" aria-labelledby="sobre-titulo">
         <div class="container about-grid">
-          <div>
+          <div class="about-copy">
+            <p class="section-eyebrow">Como trabalhamos</p>
             <h2 id="sobre-titulo" data-bind="aboutTitle">Sobre o atendimento</h2>
             <div class="about-text" id="about-paragraphs"></div>
           </div>
-          <dl class="business-facts">
-            <div>
-              <dt>Região</dt>
-              <dd data-bind="serviceArea"></dd>
-            </div>
-            <div>
-              <dt>Horário</dt>
-              <dd data-bind="hours"></dd>
-            </div>
-            <div>
-              <dt>E-mail</dt>
-              <dd><a id="about-email" href="#"></a></dd>
-            </div>
-          </dl>
+          <aside class="facts-card" aria-label="Dados de atendimento">
+            <h3 class="facts-title">Informações práticas</h3>
+            <dl class="business-facts">
+              <div>
+                <dt>Região atendida</dt>
+                <dd data-bind="serviceArea"></dd>
+              </div>
+              <div>
+                <dt>Horário</dt>
+                <dd data-bind="hours"></dd>
+              </div>
+              <div>
+                <dt>E-mail</dt>
+                <dd><a id="about-email" href="#"></a></dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </section>
 
-      <section class="section" id="duvidas" aria-labelledby="duvidas-titulo">
-        <div class="container">
-          <div class="section-head">
+      <section class="section section-alt" id="duvidas" aria-labelledby="duvidas-titulo">
+        <div class="container faq-layout">
+          <div class="section-head faq-head">
+            <p class="section-eyebrow">Antes de chamar</p>
             <h2 id="duvidas-titulo">Dúvidas frequentes</h2>
+            <p>Respostas diretas sobre orçamento, região atendida e pagamento.</p>
           </div>
           <div class="faq-list" id="faq-list"></div>
         </div>
       </section>
 
-      <section class="section section-subtle" id="contato" aria-labelledby="contato-titulo">
-        <div class="container contact-grid">
-          <div class="contact-info">
+      <section class="section section-contact" id="contato" aria-labelledby="contato-titulo">
+        <div class="container">
+          <div class="section-head section-head-contact">
+            <p class="section-eyebrow">Fale diretamente</p>
             <h2 id="contato-titulo">Contato</h2>
             <p>
               Envie uma mensagem com o tipo de serviço desejado e o bairro para
               receber uma estimativa de prazo e valor.
             </p>
-            <div class="contact-direct">
-              <a
-                class="btn btn-secondary"
-                id="contact-whatsapp"
-                href="#"
-                rel="noopener noreferrer"
-              >
-                Conversar no WhatsApp
-              </a>
-            </div>
-            <ul class="contact-details">
-              <li>
-                <span class="detail-label">Telefone / WhatsApp</span>
-                <span data-bind="whatsappDisplay"></span>
-              </li>
-              <li>
-                <span class="detail-label">E-mail</span>
-                <a id="contact-email" href="#"></a>
-              </li>
-              <li>
-                <span class="detail-label">Atendimento</span>
-                <span data-bind="hours"></span>
-              </li>
-            </ul>
           </div>
 
-          <form class="contact-form" id="contact-form" novalidate>
-            <div class="field">
-              <label for="field-name">Nome</label>
-              <input
-                id="field-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                placeholder="Seu nome"
-                required
-              >
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div class="contact-card-top">
+                <p class="contact-card-label">Atendimento direto</p>
+                <h3>Prefere conversar pelo WhatsApp?</h3>
+                <p class="contact-card-text">
+                  Para avaliação mais rápida, envie uma descrição curta do problema
+                  e, se possível, fotos do local.
+                </p>
+                <div class="contact-direct">
+                  <a
+                    class="btn btn-whatsapp"
+                    id="contact-whatsapp"
+                    href="#"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                    </svg>
+                    <span>Conversar no WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="contact-details">
+                <li>
+                  <span class="detail-label">Telefone / WhatsApp</span>
+                  <span class="detail-value" data-bind="whatsappDisplay"></span>
+                </li>
+                <li>
+                  <span class="detail-label">E-mail</span>
+                  <a class="detail-value" id="contact-email" href="#"></a>
+                </li>
+                <li>
+                  <span class="detail-label">Atendimento</span>
+                  <span class="detail-value" data-bind="hours"></span>
+                </li>
+                <li>
+                  <span class="detail-label">Região</span>
+                  <span class="detail-value" data-bind="serviceArea"></span>
+                </li>
+              </ul>
             </div>
 
-            <div class="field">
-              <label for="field-contact">Telefone ou e-mail</label>
-              <input
-                id="field-contact"
-                name="contact"
-                type="text"
-                autocomplete="email"
-                placeholder="(51) 99999-9999 ou voce@exemplo.com"
-                required
-              >
-            </div>
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-head">
+                <h3>Solicitar orçamento</h3>
+                <p>Preencha os campos abaixo e retornaremos pelo contato informado.</p>
+              </div>
 
-            <div class="field">
-              <label for="field-message">Mensagem</label>
-              <textarea
-                id="field-message"
-                name="message"
-                rows="4"
-                placeholder="Descreva brevemente o serviço e a região."
-                required
-              ></textarea>
-            </div>
+              <div class="field">
+                <label for="field-name">Nome</label>
+                <input
+                  id="field-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Seu nome"
+                  required
+                >
+              </div>
 
-            <div class="hp-field" aria-hidden="true">
-              <label for="field-website">Não preencha este campo</label>
-              <input
-                id="field-website"
-                name="website"
-                type="text"
-                tabindex="-1"
-                autocomplete="off"
-              >
-            </div>
+              <div class="field">
+                <label for="field-contact">Telefone ou e-mail</label>
+                <input
+                  id="field-contact"
+                  name="contact"
+                  type="text"
+                  autocomplete="email"
+                  placeholder="(51) 99999-9999 ou voce@exemplo.com"
+                  required
+                >
+              </div>
 
-            <button class="btn btn-primary" type="submit" id="submit-button">
-              Enviar mensagem
-            </button>
+              <div class="field">
+                <label for="field-message">Mensagem</label>
+                <textarea
+                  id="field-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Descreva brevemente o serviço e a região."
+                  required
+                ></textarea>
+              </div>
 
-            <div
-              class="form-status"
-              id="form-status"
-              role="status"
-              aria-live="polite"
-              hidden
-            ></div>
+              <div class="hp-field" aria-hidden="true">
+                <label for="field-website">Não preencha este campo</label>
+                <input
+                  id="field-website"
+                  name="website"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                >
+              </div>
 
-            <p class="form-note" id="form-note"></p>
-          </form>
+              <button class="btn btn-primary btn-submit" type="submit" id="submit-button">
+                Enviar mensagem
+              </button>
+
+              <div
+                class="form-status"
+                id="form-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <p class="form-note" id="form-note"></p>
+            </form>
+          </div>
         </div>
       </section>
     </main>
@@ -194,7 +346,7 @@
         <div>
           <p class="footer-brand">
             <span data-bind="businessName">Oficina Norte</span>
-            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="footer-sep" aria-hidden="true">/</span>
             <span data-bind="city">Porto Alegre, RS</span>
           </p>
           <p class="footer-note" id="footer-note"></p>
